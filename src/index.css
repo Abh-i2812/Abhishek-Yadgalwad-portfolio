@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #e8e4e0;
+  --hero-from: #eeeae6;
+  --hero-mid: #e8e4e0;
+  --hero-to: #d8cdca;
+  --fg: #1a1818;
+  --fg-rgb: 26, 24, 24;
+  --muted: #857878;
+  --subtle: #b5a8a8;
+  --line: #d5cdca;
+  --surface: #ded8d4;
+  --surface-2: #d3cbc8;
+  --panel: #f0ece9;
+  --accent: #6b5c5c;
+  --btn-bg: #1a1818;
+  --btn-fg: #e8e4e0;
+  --btn-badge-bg: #e8e4e0;
+  --btn-badge-fg: #1a1818;
+  --chip-bg: rgba(242, 238, 235, 0.55);
+  --chip-bg-h: rgba(242, 238, 235, 0.9);
+  --chip-line: rgba(196, 176, 176, 0.45);
+  --outline-h: rgba(196, 176, 176, 0.22);
+  --field: rgba(196, 176, 176, 0.14);
+  --scrim: rgba(26, 24, 24, 0.35);
+  --header-glass: rgba(232, 228, 224, 0.82);
+  --door-frame: #f5f2ef;
+  --door-frame-shadow: rgba(26, 24, 24, 0.14);
+  --baseboard: #e1dcd8;
+  --cord-shadow: 0.2;
+  --font: 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --e-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --e-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme='dark'] {
+  --bg: #1a1818;
+  --hero-from: #1d1a1a;
+  --hero-mid: #1a1818;
+  --hero-to: #141212;
+  --fg: #e8e4e0;
+  --fg-rgb: 232, 228, 224;
+  --muted: #988b8b;
+  --subtle: #6b5c5c;
+  --line: rgba(196, 176, 176, 0.16);
+  --surface: #252121;
+  --surface-2: #302a2a;
+  --panel: #221f1f;
+  --accent: #c4b0b0;
+  --btn-bg: #e8e4e0;
+  --btn-fg: #1a1818;
+  --btn-badge-bg: #1a1818;
+  --btn-badge-fg: #e8e4e0;
+  --chip-bg: rgba(196, 176, 176, 0.08);
+  --chip-bg-h: rgba(196, 176, 176, 0.15);
+  --chip-line: rgba(196, 176, 176, 0.18);
+  --outline-h: rgba(196, 176, 176, 0.1);
+  --field: rgba(196, 176, 176, 0.08);
+  --scrim: rgba(0, 0, 0, 0.62);
+  --header-glass: rgba(26, 24, 24, 0.84);
+  --door-frame: #2e2929;
+  --door-frame-shadow: rgba(0, 0, 0, 0.55);
+  --baseboard: #211d1d;
+  --cord-shadow: 0.55;
+}
+
+@layer base {
+  html {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--fg);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--fg);
+    overflow-x: clip;
+    transition: background-color 0.45s var(--e-soft), color 0.35s ease;
+  }
+
+  ::selection {
+    background-color: var(--fg);
+    color: var(--bg);
+  }
+}
+
+/* Signature hero radial ambient gradient */
+.hero-canvas {
+  background: radial-gradient(
+    ellipse 85% 70% at 32% 28%,
+    var(--hero-from) 0%,
+    var(--hero-mid) 52%,
+    var(--hero-to) 100%
+  );
+}
+
+/* Diagonal hairline drafting pattern used in the Story section */
+.story-texture {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 26px,
+    rgba(var(--fg-rgb), 0.024) 26px,
+    rgba(var(--fg-rgb), 0.024) 27px
+  );
+}
+
+/* Architectural fluted door ribs */
+.door-fluting {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0px,
+    rgba(255, 255, 255, 0.06) 2px,
+    rgba(0, 0, 0, 0.22) 2px,
+    rgba(0, 0, 0, 0.22) 7px
+  );
+}
+
+/* Brushed brass plaque */
+.brass-plaque {
+  background: linear-gradient(
+    135deg,
+    #e5cc88 0%,
+    #c6a355 34%,
+    #ebd596 54%,
+    #a88339 100%
+  );
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* Spiral notebook flipbook card surface */
+.flip-paper {
+  background: linear-gradient(180deg, #faf8f5 0%, #f1ede8 100%);
+  color: #1a1818;
+  box-shadow:
+    0 18px 34px -12px rgba(26, 24, 24, 0.22),
+    0 4px 10px -2px rgba(26, 24, 24, 0.12),
+    0 1px 0 #d9d2cb,
+    0 4px 0 #ebe6e0,
+    0 5px 0 #cfc7bf,
+    0 8px 0 #e4ded7,
+    0 9px 0 #c5bdb4,
+    0 12px 0 #dbd4cc;
+}
+
+/* Holographic gold foil border for Ability Card */
+.holo-gold-frame {
+  background: linear-gradient(
+    135deg,
+    #f6d97e 0%,
+    #d4a238 24%,
+    #fff0a8 48%,
+    #c48e29 72%,
+    #f3d16e 100%
+  );
+}
+
+.holo-sheen {
+  background: radial-gradient(
+    circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 215, 130, 0.18) 22%,
+    rgba(125, 211, 252, 0.14) 45%,
+    transparent 70%
+  );
+  mix-blend-mode: color-dodge;
+}
+
+/* Cursor-driven Normal Color to Black & White smooth round blend */
+.person-color-base {
+  filter: none;
+}
+
+.person-bw-layer {
+  --px: 50%;
+  --py: 45%;
+  --lens-r: 0px;
+  filter: grayscale(1) contrast(1.08);
+  -webkit-mask-image: radial-gradient(
+    circle var(--lens-r) at var(--px) var(--py),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.96) 24%,
+    rgba(0, 0, 0, 0.8) 44%,
+    rgba(0, 0, 0, 0.48) 64%,
+    rgba(0, 0, 0, 0.18) 82%,
+    rgba(0, 0, 0, 0.04) 93%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--lens-r) at var(--px) var(--py),
+    rgba(0, 0, 0, 1) 0%,
+    rgba(0, 0, 0, 0.96) 24%,
+    rgba(0, 0, 0, 0.8) 44%,
+    rgba(0, 0, 0, 0.48) 64%,
+    rgba(0, 0, 0, 0.18) 82%,
+    rgba(0, 0, 0, 0.04) 93%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  will-change: mask-image, -webkit-mask-image;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--subtle);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
