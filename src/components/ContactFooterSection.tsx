@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUp, ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, ArrowUp, ArrowUpRight, CheckCircle2, Github, Linkedin, Mail } from 'lucide-react';
 import { PORTFOLIO_OWNER, SKILL_DOORS } from '../data/portfolioData';
+import { createGmailComposeUrl } from '../utils/contactEmail';
 
 const TOPICS = [
   'Web Development Project',
@@ -9,6 +10,27 @@ const TOPICS = [
   'UI/UX Design & Prototype',
   'Internship / Collaboration',
   'General Inquiry',
+];
+
+const SOCIAL_LINKS = [
+  {
+    label: 'GitHub',
+    href: 'https://github.com/Abh-i2812/abh-i2812/blob/main/README.md',
+    Icon: Github,
+    external: true,
+  },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/abhishek-yadgalwad-9b759a292',
+    Icon: Linkedin,
+    external: true,
+  },
+  {
+    label: 'Email',
+    href: createGmailComposeUrl(),
+    Icon: Mail,
+    external: true,
+  },
 ];
 
 interface ContactFooterSectionProps {
@@ -44,6 +66,11 @@ export function ContactFooterSection({ onOpenContactModal }: ContactFooterSectio
       return;
     }
     setError('');
+    window.open(
+      createGmailComposeUrl({ name, email, topic, subject, message }),
+      '_blank',
+      'noopener,noreferrer'
+    );
     setSubmitted(true);
   };
 
@@ -126,17 +153,29 @@ export function ContactFooterSection({ onOpenContactModal }: ContactFooterSectio
                 >
                   <CheckCircle2 className="h-10 w-10 text-emerald-400" />
                   <h3 className="mt-4 text-2xl font-bold text-[#E8E4E0]">
-                    Message received, {name}!
+                    Gmail draft ready, {name}.
                   </h3>
                   <p className="mt-2 max-w-md text-sm leading-relaxed text-[#B5A8A8]">
                     Your inquiry about <span className="text-[#E8E4E0]">{topic}</span>{' '}
-                    (&ldquo;{subject}&rdquo;) has been captured in this preview form.
-                    Connect a backend endpoint or email service when deploying live.
+                    (&ldquo;{subject}&rdquo;) is ready in Gmail, addressed to{' '}
+                    <a className="text-[#E8E4E0] underline" href={`mailto:${PORTFOLIO_OWNER.contactEmail}`}>
+                      {PORTFOLIO_OWNER.contactEmail}
+                    </a>
+                    . Review the draft and press Send to deliver it.
                   </p>
+                  <a
+                    href={createGmailComposeUrl({ name, email, topic, subject, message })}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#E8E4E0] px-5 py-2.5 text-xs font-semibold text-[#1A1818] transition hover:bg-white"
+                  >
+                    Open Gmail draft
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                   <button
                     type="button"
                     onClick={resetForm}
-                    className="mt-6 cursor-pointer rounded-full border border-white/20 px-5 py-2 text-xs font-semibold text-[#E8E4E0] transition hover:bg-white/10"
+                    className="mt-4 cursor-pointer rounded-full border border-white/20 px-5 py-2 text-xs font-semibold text-[#E8E4E0] transition hover:bg-white/10"
                   >
                     Send another message
                   </button>
@@ -378,22 +417,25 @@ export function ContactFooterSection({ onOpenContactModal }: ContactFooterSectio
               </ul>
             </div>
 
-            {/* Social Media Links (Editable placeholders, safe internal targets) */}
+            {/* Social Media Links */}
             <div>
               <h3 className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#857878]">
-                Socials (Editable)
+                Connect
               </h3>
               <ul className="mt-4 space-y-2 text-sm text-[#E8E4E0]/90">
-                {['GitHub', 'LinkedIn', 'Instagram', 'Email'].map((platform) => (
-                  <li key={platform}>
-                    <button
-                      type="button"
-                      onClick={onOpenContactModal}
-                      className="inline-flex cursor-pointer items-center gap-1 text-[#E8E4E0]/85 transition hover:text-white"
+                {SOCIAL_LINKS.map(({ label, href, Icon, external }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target={external ? '_blank' : undefined}
+                      rel={external ? 'noreferrer' : undefined}
+                      aria-label={label === 'Email' ? `Email ${PORTFOLIO_OWNER.contactEmail}` : label}
+                      className="inline-flex items-center gap-2 text-[#E8E4E0]/85 transition hover:text-white"
                     >
-                      <span>{platform}</span>
+                      <Icon aria-hidden="true" className="h-4 w-4" />
+                      <span>{label}</span>
                       <ArrowUpRight className="h-3 w-3 text-[#857878]" />
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>

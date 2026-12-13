@@ -59,9 +59,7 @@ export const PORTFOLIO_OWNER = {
   portraitAlt: 'Portrait photograph of Abhishek Yadgalwad',
   availabilityStatus: 'OPEN TO COLLABORATION & INTERNSHIPS',
   locationNote: 'Computer Engineering · Builder & Learner',
-  contactEmailPlaceholder: 'abhishek.yadgalwad@example.com',
-  contactPlaceholderNotice:
-    'Editable placeholder details are marked in src/data/portfolioData.ts so you can plug in your real links, screenshots, and credentials anytime.',
+  contactEmail: 'abhishekyadgalwar2812@gmail.com',
 };
 
 export const FLIPBOOK_ROLES = [

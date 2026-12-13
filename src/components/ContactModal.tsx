@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, CheckCircle2, X } from 'lucide-react';
+import { PORTFOLIO_OWNER } from '../data/portfolioData';
+import { createGmailComposeUrl } from '../utils/contactEmail';
 
 interface ContactModalProps {
   open: boolean;
@@ -62,6 +64,11 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
       return;
     }
     setError('');
+    window.open(
+      createGmailComposeUrl({ name, email, topic, subject, message }),
+      '_blank',
+      'noopener,noreferrer'
+    );
     setSent(true);
   };
 
@@ -112,12 +119,21 @@ export function ContactModal({ open, onClose }: ContactModalProps) {
             {sent ? (
               <div className="py-10 text-left">
                 <CheckCircle2 className="h-10 w-10 text-emerald-600" />
-                <h4 className="mt-4 text-xl font-bold">Thanks for reaching out, {name}!</h4>
+                <h4 className="mt-4 text-xl font-bold">Gmail draft ready, {name}.</h4>
                 <p className="mt-2 text-sm text-[var(--muted)]">
-                  Your message regarding <strong>{topic}</strong> has been prepared. Once
-                  you connect your email endpoint, submissions will go directly to your
-                  inbox.
+                  Your message regarding <strong>{topic}</strong> is ready in Gmail,
+                  addressed to {PORTFOLIO_OWNER.contactEmail}. Review the draft and press
+                  Send to deliver it.
                 </p>
+                <a
+                  href={createGmailComposeUrl({ name, email, topic, subject, message })}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-4 inline-flex items-center gap-2 rounded-full bg-[var(--btn-bg)] px-5 py-2.5 text-xs font-semibold text-[var(--btn-fg)]"
+                >
+                  Open Gmail draft
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
                 <button
                   type="button"
                   onClick={handleClose}
